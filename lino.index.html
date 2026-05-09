@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DVM 16th Batch | GAU Veterinary</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,700&family=Bebas+Neue&family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #050a05;
+  --forest: #0a2a18;
+  --emerald: #0d4a2e;
+  --jade: #1a6b42;
+  --spring: #2ecc71;
+  --lime: #7fff7f;
+  --gold: #d4a843;
+  --amber: #f0c040;
+  --cream: #f5f0e8;
+  --bone: #ede8dc;
+  --red: #c0392b;
+  --white: #ffffff;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+
+/* ─── LOADER ─── */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.8s ease,visibility 0.8s ease;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-paw{font-size:5rem;animation:loaderPulse 0.6s ease-in-out infinite alternate}
+@keyframes loaderPulse{from{transform:scale(0.9)opacity:.5}to{transform:scale(1.1);opacity:1}}
+.loader-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:8px;
+  color:var(--gold);margin-top:16px;
+  animation:loaderFade 1.2s ease infinite alternate;
+}
+@keyframes loaderFade{from{opacity:.3}to{opacity:1}}
+.loader-bar{
+  width:200px;height:2px;background:rgba(255,255,255,0.1);
+  margin-top:20px;border-radius:2px;overflow:hidden;
+}
+.loader-bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--jade),var(--gold));
+  animation:loaderBar 1.8s ease forwards;
+}
+@keyframes loaderBar{from{width:0}to{width:100%}}
+
+/* ─── NOISE OVERLAY ─── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity:0.025;mix-blend-mode:overlay;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cur{position:fixed;pointer-events:none;z-index:8888;mix-blend-mode:difference}
+.cur-ring{
+  width:36px;height:36px;border:1.5px solid var(--lime);
+  border-radius:50%;transform:translate(-50%,-50%);
+  transition:transform 0.15s ease,width 0.3s,height 0.3s;
+}
+.cur-dot{
+  width:5px;height:5px;background:var(--lime);border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:transform 0.05s;
+}
+
+/* ─── NAVBAR ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 48px;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s;
+}
+nav.scrolled{background:rgba(5,10,5,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(46,204,113,0.08)}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem;letter-spacing:4px;
+  color:var(--gold);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo span{color:var(--spring);font-size:1.5rem}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{
+  color:rgba(255,255,255,0.55);
+  text-decoration:none;font-family:'Hind Siliguri',sans-serif;
+  font-size:0.78rem;padding:6px 16px;border-radius:30px;
+  letter-spacing:1px;transition:all 0.25s;
+}
+.nav-links a:hover{color:var(--lime);background:rgba(46,204,113,0.08)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:var(--ink);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 20px 40px;
+}
+
+/* Animated gradient mesh */
+.hero-mesh{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 50%, rgba(10,42,24,0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 80% 30%, rgba(13,74,46,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 60% 80%, rgba(26,107,66,0.4) 0%, transparent 60%);
+  animation:meshShift 12s ease-in-out infinite alternate;
+}
+@keyframes meshShift{
+  0%{filter:hue-rotate(0deg)}
+  100%{filter:hue-rotate(15deg)}
+}
+
+/* Scanline */
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  z-index:1;
+}
+
+/* Large cinematic text behind */
+.hero-bg-text{
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(120px,22vw,280px);
+  color:transparent;
+  -webkit-text-stroke:1px rgba(46,204,113,0.06);
+  line-height:1;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;pointer-events:none;
+  z-index:1;
+  animation:bgTextFloat 8s ease-in-out infinite alternate;
+}
+@keyframes bgTextFloat{from{transform:translate(-50%,-50%) translateY(-10px)}to{transform:translate(-50%,-50%) translateY(10px)}}
+
+/* Particle canvas */
+#particleCanvas{position:absolute;inset:0;z-index:2;opacity:0.6}
+
+/* Flying dots */
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(80px);
+  animation:orbFloat ease-in-out infinite alternate;pointer-events:none;z-index:2;
+}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(26,107,66,0.5),transparent);top:-100px;left:-100px;animation-duration:10s}
+.orb2{width:350px;height:350px;background:radial-gradient(circle,rgba(212,168,67,0.25),transparent);bottom:0;right:-50px;animation-duration:13s;animation-delay:3s}
+.orb3{width:250px;height:250px;background:radial-gradient(circle,rgba(46,204,113,0.2),transparent);top:40%;left:60%;animation-duration:7s;animation-delay:1s}
+@keyframes orbFloat{from{transform:translate(0,0)}to{transform:translate(40px,-40px)}}
+
+.hero-content{
+  position:relative;z-index:10;
+  text-align:center;max-width:900px;
+  padding:20px;
+}
+
+/* Pill badge */
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(46,204,113,0.08);
+  border:1px solid rgba(46,204,113,0.2);
+  color:var(--spring);font-family:'Hind Siliguri',sans-serif;
+  font-size:0.72rem;letter-spacing:3px;padding:6px 18px;border-radius:30px;
+  margin-bottom:28px;text-transform:uppercase;
+  animation:fadeUp 0.8s ease 0.3s both;
+}
+.hero-eyebrow::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--spring);animation:pulse 1.5s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.6)}}
+
+/* Main headline — split line reveal */
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,9vw,7.5rem);
+  font-weight:700;
+  line-height:0.92;
+  color:var(--white);
+  margin-bottom:6px;
+  overflow:hidden;
+}
+.hero-h1 em{color:var(--gold);font-style:italic}
+.h1-line{
+  display:block;
+  animation:lineReveal 1s cubic-bezier(0.77,0,0.175,1) both;
+}
+.h1-line:nth-child(1){animation-delay:0.5s}
+.h1-line:nth-child(2){animation-delay:0.7s}
+.h1-line:nth-child(3){animation-delay:0.9s}
+@keyframes lineReveal{
+  from{transform:translateY(110%);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.hero-sub-line{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2.5vw,1.5rem);
+  font-weight:300;font-style:italic;
+  color:rgba(255,255,255,0.45);
+  letter-spacing:2px;margin-bottom:40px;
+  animation:fadeUp 1s ease 1.1s both;
+}
+
+/* Animated welcome text */
+.typing-wrap{
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:clamp(1rem,2vw,1.2rem);
+  color:rgba(255,255,255,0.7);
+  margin-bottom:40px;
+  min-height:2rem;
+  animation:fadeUp 1s ease 1.2s both;
+}
+.typing-cursor{
+  display:inline-block;width:2px;height:1.1em;
+  background:var(--spring);margin-left:2px;vertical-align:text-bottom;
+  animation:blink 0.8s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* Scroll indicator */
+.scroll-indicator{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp 1s ease 2s both;
+}
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(to bottom,transparent,var(--spring));
+  animation:scrollLine 1.5s ease-in-out infinite;
+}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll-text{font-family:'Bebas Neue',sans-serif;letter-spacing:4px;font-size:0.65rem;color:rgba(255,255,255,0.3)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{
+  background:var(--gold);
+  padding:14px 0;overflow:hidden;
+  display:flex;white-space:nowrap;
+  border-top:1px solid rgba(0,0,0,0.1);
+  border-bottom:1px solid rgba(0,0,0,0.1);
+}
+.marquee-track{
+  display:flex;gap:0;animation:marqueeRun 20s linear infinite;
+}
+.marquee-item{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:4px;
+  color:var(--ink);padding:0 32px;
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.marquee-sep{color:var(--forest);opacity:0.4}
+@keyframes marqueeRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTION BASE ─── */
+.section{padding:100px 24px;position:relative;overflow:hidden}
+.wrap{max-width:1100px;margin:0 auto}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Bebas Neue',sans-serif;
+  letter-spacing:5px;font-size:0.7rem;
+  color:var(--spring);margin-bottom:16px;
+}
+.sec-tag::before{content:'';display:block;width:30px;height:1px;background:var(--spring)}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:700;line-height:1.05;
+  margin-bottom:12px;
+}
+.sec-sub{font-family:'Hind Siliguri',sans-serif;font-size:0.95rem;opacity:0.5;margin-bottom:50px}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal-left.up{opacity:1;transform:translateX(0)}
+
+/* ─── COUNTDOWN ─── */
+.countdown-section{
+  background:var(--forest);
+  border-top:1px solid rgba(46,204,113,0.1);
+  border-bottom:1px solid rgba(46,204,113,0.1);
+}
+.cd-grid{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;
+}
+.cd-box{
+  position:relative;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(46,204,113,0.15);
+  border-radius:4px;
+  padding:28px 36px;min-width:110px;
+  text-align:center;overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.cd-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--spring),transparent);
+}
+.cd-box::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top,rgba(46,204,113,0.08),transparent 70%);
+  pointer-events:none;
+}
+.cd-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  color:var(--white);line-height:1;
+  transition:transform 0.3s ease;
+  display:block;
+}
+.cd-num.flip{animation:numFlip 0.3s ease}
+@keyframes numFlip{0%{transform:translateY(-20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.cd-label{
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--spring);margin-top:6px;opacity:0.7;
+}
+.cd-event{
+  text-align:center;padding:20px 28px;
+  border:1px solid rgba(212,168,67,0.2);
+  border-radius:4px;display:inline-block;
+  background:rgba(212,168,67,0.05);
+  backdrop-filter:blur(10px);
+}
+.cd-event-label{font-family:'Hind Siliguri',sans-serif;font-size:0.75rem;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px}
+.cd-event-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:700;color:var(--gold);font-style:italic;
+}
+.cd-event-date{font-family:'Hind Siliguri',sans-serif;font-size:0.78rem;color:var(--spring);margin-top:4px}
+
+/* ─── NOTICE ─── */
+.notice-section{background:var(--ink);color:var(--white)}
+.notice-list{display:flex;flex-direction:column;gap:1px;border:1px solid rgba(255,255,255,0.06);border-radius:6px;overflow:hidden}
+.notice-item{
+  background:rgba(255,255,255,0.02);
+  padding:22px 28px;
+  display:flex;align-items:flex-start;gap:20px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  transition:background 0.2s,transform 0.2s;
+  position:relative;overflow:hidden;
+}
+.notice-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--jade);
+  transform:scaleY(0);transition:transform 0.3s ease;transform-origin:bottom;
+}
+.notice-item:hover{background:rgba(46,204,113,0.04)}
+.notice-item:hover::before{transform:scaleY(1)}
+.notice-item:hover .notice-icon-wrap{transform:rotate(10deg) scale(1.1)}
+.notice-icon-wrap{
+  width:44px;height:44px;border-radius:4px;
+  background:rgba(46,204,113,0.08);border:1px solid rgba(46,204,113,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;transition:transform 0.3s;
+}
+.notice-body{flex:1}
+.notice-title{
+  font-family:'Hind Siliguri',sans-serif;
+  font-weight:600;font-size:0.95rem;color:var(--white);margin-bottom:5px;
+}
+.notice-date{font-size:0.75rem;color:rgba(255,255,255,0.35);letter-spacing:1px}
+.notice-chip{
+  font-family:'Bebas Neue',sans-serif;
+  letter-spacing:2px;font-size:0.65rem;padding:4px 12px;border-radius:2px;flex-shrink:0;
+}
+.chip-new{background:rgba(46,204,113,0.15);color:var(--spring);border:1px solid rgba(46,204,113,0.3)}
+.chip-imp{background:rgba(212,168,67,0.15);color:var(--gold);border:1px solid rgba(212,168,67,0.3)}
+.chip-info{background:rgba(100,150,255,0.12);color:#89b4ff;border:1px solid rgba(100,150,255,0.25)}
+
+/* ─── ROUTINE ─── */
+.routine-section{
+  background:linear-gradient(160deg,#060e08 0%,var(--forest) 100%);
+  color:var(--white);
+}
+.routine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.day-card{
+  border:1px solid rgba(46,204,113,0.12);border-radius:6px;overflow:hidden;
+  background:rgba(255,255,255,0.02);
+  transition:transform 0.3s,border-color 0.3s;
+}
+.day-card:hover{transform:translateY(-4px);border-color:rgba(46,204,113,0.3)}
+.day-head{
+  padding:14px 18px;
+  background:rgba(46,204,113,0.07);
+  border-bottom:1px solid rgba(46,204,113,0.12);
+  display:flex;align-items:center;gap:10px;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--lime);
+}
+.day-classes{padding:12px;display:flex;flex-direction:column;gap:8px}
+.class-row{
+  padding:12px 14px;border-radius:4px;
+  background:rgba(255,255,255,0.03);
+  border-left:2px solid rgba(46,204,113,0.3);
+  transition:background 0.2s,border-color 0.2s;
+}
+.class-row:hover{background:rgba(46,204,113,0.05);border-color:var(--spring)}
+.ct{font-size:0.68rem;color:var(--spring);letter-spacing:1px;font-family:'Hind Siliguri',sans-serif;opacity:0.7}
+.cn{font-family:'Hind Siliguri',sans-serif;font-size:0.88rem;font-weight:600;color:var(--white);margin:2px 0}
+.cr{font-size:0.7rem;color:rgba(255,255,255,0.3)}
+
+/* ─── MEMBERS ─── */
+.members-section{background:var(--ink);color:var(--white)}
+.members-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.member-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:6px;padding:20px 10px;text-align:center;
+  transition:all 0.3s;position:relative;overflow:hidden;cursor:default;
+}
+.member-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:40%;
+  background:radial-gradient(ellipse at top,rgba(46,204,113,0.07),transparent);
+  pointer-events:none;
+}
+.member-card:hover{
+  border-color:rgba(46,204,113,0.3);
+  background:rgba(46,204,113,0.04);
+  transform:translateY(-4px);
+}
+.m-avatar{
+  width:56px;height:56px;border-radius:50%;
+  margin:0 auto 10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;
+  border:1px solid rgba(46,204,113,0.2);
+  background:rgba(46,204,113,0.06);
+}
+.m-name{font-family:'Hind Siliguri',sans-serif;font-weight:600;font-size:0.8rem;color:var(--white);margin-bottom:3px;line-height:1.3}
+.m-roll{font-size:0.68rem;color:rgba(255,255,255,0.3)}
+.m-badge{
+  display:inline-block;margin-top:6px;
+  font-family:'Bebas Neue',sans-serif;letter-spacing:2px;
+  font-size:0.62rem;padding:2px 10px;border-radius:2px;
+}
+.badge-cr{background:rgba(212,168,67,0.15);color:var(--gold);border:1px solid rgba(212,168,67,0.3)}
+.badge-acr{background:rgba(46,204,113,0.12);color:var(--spring);border:1px solid rgba(46,204,113,0.3)}
+
+/* ─── GALLERY ─── */
+.gallery-section{
+  background:var(--forest);color:var(--white);
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:auto auto;
+  gap:10px;
+}
+.g-item{
+  border-radius:4px;overflow:hidden;
+  position:relative;cursor:default;
+  border:1px solid rgba(46,204,113,0.1);
+  transition:all 0.4s;
+}
+.g-item:hover{border-color:rgba(46,204,113,0.4);transform:scale(1.02);z-index:5}
+.g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.g-item:nth-child(4){grid-column:span 2}
+.g-bg{
+  aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;
+  position:relative;
+}
+.g-item:nth-child(1) .g-bg{aspect-ratio:auto;height:100%}
+.g-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 60%);
+  display:flex;align-items:flex-end;
+  padding:12px;opacity:0;transition:opacity 0.3s;
+}
+.g-item:hover .g-overlay{opacity:1}
+.g-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.9rem;color:var(--white);
+  font-style:italic;font-weight:300;
+}
+
+/* ─── SOCIAL ─── */
+.social-section{
+  background:radial-gradient(ellipse at center bottom,rgba(13,74,46,0.4) 0%,var(--ink) 70%);
+  color:var(--white);text-align:center;
+  border-top:1px solid rgba(46,204,113,0.08);
+}
+.social-grid{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.s-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:6px;
+  padding:28px 40px;
+  text-decoration:none;color:var(--white);
+  transition:all 0.3s;min-width:150px;
+  position:relative;overflow:hidden;
+}
+.s-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--spring);transform:scaleX(0);
+  transition:transform 0.3s;
+}
+.s-card:hover{border-color:rgba(46,204,113,0.3);background:rgba(46,204,113,0.05);transform:translateY(-4px)}
+.s-card:hover::before{transform:scaleX(1)}
+.s-icon{font-size:2rem;margin-bottom:10px;display:block}
+.s-name{font-family:'Hind Siliguri',sans-serif;font-size:0.82rem;color:rgba(255,255,255,0.5)}
+.s-tag{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;font-style:italic;color:var(--spring);margin-top:4px}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:36px;text-align:center;
+  font-family:'Hind Siliguri',sans-serif;
+  color:rgba(255,255,255,0.25);font-size:0.8rem;
+}
+footer .f-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;
+  color:var(--gold);font-style:italic;
+  margin-bottom:10px;
+}
+footer .f-heart{color:var(--spring)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .g-item:nth-child(1){grid-column:span 1;grid-row:span 1}
+  .g-item:nth-child(4){grid-column:span 1}
+}
+@media(max-width:480px){
+  .cd-box{padding:20px 20px;min-width:70px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-paw">🐾</div>
+  <div class="loader-text">Loading DVM 16</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- CURSORS -->
+<div class="cur" id="curRing"><div class="cur-ring"></div></div>
+<div class="cur" id="curDot"><div class="cur-dot"></div></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo"><span>🐾</span> DVM · 16</div>
+  <ul class="nav-links">
+    <li><a href="#countdown">Countdown</a></li>
+    <li><a href="#notice">নোটিশ</a></li>
+    <li><a href="#routine">রুটিন</a></li>
+    <li><a href="#members">মেম্বার</a></li>
+    <li><a href="#gallery">গ্যালারি</a></li>
+    <li><a href="#social">সোশ্যাল</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-mesh"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-bg-text">DVM</div>
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Gazipur Agricultural University · Faculty of Veterinary Medicine</div>
+    <h1 class="hero-h1">
+      <span class="h1-line">স্বাগতম</span>
+      <span class="h1-line"><em>DVM 16th</em></span>
+      <span class="h1-line">Batch</span>
+    </h1>
+    <p class="hero-sub-line">2025 – 2026 · Future Veterinarians of Bangladesh</p>
+    <div class="typing-wrap" id="typingWrap"><span id="typingText"></span><span class="typing-cursor"></span></div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-text">Scroll</div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section section" id="countdown">
+  <div class="wrap" style="text-align:center">
+    <div class="reveal">
+      <div class="sec-tag">⏱ Countdown</div>
+      <h2 class="sec-title" style="color:var(--white)">Orientation <em style="color:var(--gold);font-style:italic">আসছে</em></h2>
+      <p class="sec-sub">GAU DVM 16th Batch · Orientation Day 2026</p>
+    </div>
+    <div class="cd-grid reveal">
+      <div class="cd-box">
+        <span class="cd-num" id="cd-days">00</span>
+        <div class="cd-label">দিন</div>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cd-hours">00</span>
+        <div class="cd-label">ঘণ্টা</div>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cd-mins">00</span>
+        <div class="cd-label">মিনিট</div>
+      </div>
+      <div class="cd-box">
+        <span class="cd-num" id="cd-secs">00</span>
+        <div class="cd-label">সেকেন্ড</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="cd-event">
+        <div class="cd-event-label">Next Event</div>
+        <div class="cd-event-name">🎓 Orientation Day 2026</div>
+        <div class="cd-event-date">📅 ২৮ জুন, ২০২৬ · GAU, Gazipur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE -->
+<section class="notice-section section" id="notice">
+  <div class="wrap">
+    <div class="reveal-left">
+      <div class="sec-tag">📋 Notice Board</div>
+      <h2 class="sec-title">নোটিশ <em style="color:var(--spring);font-style:italic">বোর্ড</em></h2>
+      <p class="sec-sub">সর্বশেষ আপডেট ও গুরুত্বপূর্ণ বিজ্ঞপ্তি</p>
+    </div>
+    <div class="notice-list reveal">
+      <div class="notice-item">
+        <div class="notice-icon-wrap">🎓</div>
+        <div class="notice-body">
+          <div class="notice-title">Orientation Programme অনুষ্ঠিত হবে — ২৮ জুন ২০২৬</div>
+          <div class="notice-date">📅 সকাল ১০টা · GAU Veterinary Faculty Hall · Gazipur</div>
+        </div>
+        <span class="notice-chip chip-new">NEW</span>
+      </div>
+      <div class="notice-item">
+        <div class="notice-icon-wrap">📚</div>
+        <div class="notice-body">
+          <div class="notice-title">১ম সেমিস্টার ক্লাস শুরু হবে</div>
+          <div class="notice-date">📅 Orientation-এর পরের সপ্তাহ থেকে · রুটিন অনুযায়ী</div>
+        </div>
+        <span class="notice-chip chip-imp">IMPORTANT</span>
+      </div>
+      <div class="notice-item">
+        <div class="notice-icon-wrap">🏥</div>
+        <div class="notice-body">
+          <div class="notice-title">Anatomy Lab Registration করতে হবে</div>
+          <div class="notice-date">📅 ক্লাস শুরুর ১ সপ্তাহের মধ্যে · অ্যাকাডেমিক অফিসে</div>
+        </div>
+        <span class="notice-chip chip-info">INFO</span>
+      </div>
+      <div class="notice-item">
+        <div class="notice-icon-wrap">🐾</div>
+        <div class="notice-body">
+          <div class="notice-title">Veterinary Club-এ যোগ দেওয়ার সুযোগ</div>
+          <div class="notice-date">📅 Orientation দিন থেকে আবেদন শুরু</div>
+        </div>
+        <span class="notice-chip chip-new">NEW</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section class="routine-section section" id="routine">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">📅 Class Routine</div>
+      <h2 class="sec-title">ক্লাস <em style="color:var(--gold);font-style:italic">রুটিন</em></h2>
+      <p class="sec-sub">১ম সেমিস্টার · DVM 16th Batch</p>
+    </div>
+    <div class="routine-grid reveal">
+      <div class="day-card">
+        <div class="day-head">🐄 রবিবার</div>
+        <div class="day-classes">
+          <div class="class-row"><div class="ct">৮:০০ – ৯:০০</div><div class="cn">Animal Anatomy-I</div><div class="cr">📍 Room 101</div></div>
+          <div class="class-row"><div class="ct">১০:০০ – ১১:০০</div><div class="cn">Veterinary Physiology</div><div class="cr">📍 Room 203</div></div>
+          <div class="class-row"><div class="ct">১১:০০ – ১২:০০</div><div class="cn">Biochemistry</div><div class="cr">📍 Lab-A</div></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-head">🐕 সোমবার</div>
+        <div class="day-classes">
+          <div class="class-row"><div class="ct">৮:০০ – ৯:০০</div><div class="cn">Histology & Embryology</div><div class="cr">📍 Room 102</div></div>
+          <div class="class-row"><div class="ct">৯:০০ – ১০:০০</div><div class="cn">Animal Anatomy Lab</div><div class="cr">📍 Anatomy Lab</div></div>
+          <div class="class-row"><div class="ct">১১:০০ – ১২:০০</div><div class="cn">Microbiology-I</div><div class="cr">📍 Room 201</div></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-head">🐈 মঙ্গলবার</div>
+        <div class="day-classes">
+          <div class="class-row"><div class="ct">৮:০০ – ৯:০০</div><div class="cn">Animal Nutrition</div><div class="cr">📍 Room 105</div></div>
+          <div class="class-row"><div class="ct">১০:০০ – ১১:০০</div><div class="cn">Biochemistry Lab</div><div class="cr">📍 Biochem Lab</div></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-head">🐎 বুধবার</div>
+        <div class="day-classes">
+          <div class="class-row"><div class="ct">৮:০০ – ৯:০০</div><div class="cn">Veterinary Physiology</div><div class="cr">📍 Room 203</div></div>
+          <div class="class-row"><div class="ct">৯:০০ – ১০:০০</div><div class="cn">Animal Anatomy-I</div><div class="cr">📍 Room 101</div></div>
+          <div class="class-row"><div class="ct">১১:০০ – ১২:০০</div><div class="cn">Histology Lab</div><div class="cr">📍 Histo Lab</div></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-head">🦜 বৃহস্পতিবার</div>
+        <div class="day-classes">
+          <div class="class-row"><div class="ct">৮:০০ – ৯:০০</div><div class="cn">Microbiology-I</div><div class="cr">📍 Room 201</div></div>
+          <div class="class-row"><div class="ct">১০:০০ – ১২:০০</div><div class="cn">Practical Class</div><div class="cr">📍 Vet. Farm</div></div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:0.78rem;color:rgba(255,255,255,0.25);text-align:center;font-family:'Hind Siliguri',sans-serif">⚠️ রুটিন পরিবর্তন হলে নোটিশ বোর্ডে আপডেট করা হবে</p>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section class="members-section section" id="members">
+  <div class="wrap">
+    <div class="reveal-left">
+      <div class="sec-tag">👥 Batch Members</div>
+      <h2 class="sec-title">আমাদের <em style="color:var(--spring);font-style:italic">পরিবার</em></h2>
+      <p class="sec-sub">DVM 16th Batch 2025-26 · GAU Gazipur 🐾</p>
+    </div>
+    <div class="members-grid reveal" id="membersGrid"></div>
+    <p style="margin-top:20px;font-size:0.78rem;color:rgba(255,255,255,0.25);text-align:center;font-family:'Hind Siliguri',sans-serif">* নাম ও তথ্য আপডেট করতে CR-এর সাথে যোগাযোগ করো</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section section" id="gallery">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">🖼 Gallery</div>
+      <h2 class="sec-title">স্মরণীয় <em style="color:var(--gold);font-style:italic">মুহূর্ত</em></h2>
+      <p class="sec-sub">আমাদের গল্পের শুরু</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-item"><div class="g-bg" style="background:linear-gradient(135deg,#0a3d1f,#1a6b42)">🐄</div><div class="g-overlay"><div class="g-label">Cattle Farm Visit</div></div></div>
+      <div class="g-item"><div class="g-bg" style="background:linear-gradient(135deg,#1d3d6e,#2d6ea8)">🐕</div><div class="g-overlay"><div class="g-label">Dog Handling</div></div></div>
+      <div class="g-item"><div class="g-bg" style="background:linear-gradient(135deg,#6b3210,#b85c2a)">🐎</div><div class="g-overlay"><div class="g-label">Equine Lab</div></div></div>
+      <div class="g-item"><div class="g-bg" style="background:linear-gradient(135deg,#1a4a3a,#2d7a5f)">🦜</div><div class="g-overlay"><div class="g-label">Poultry Science</div></div></div>
+      <div class="g-item"><div class="g-bg" style="background:linear-gradient(135deg,#4a1a4a,#7a2d7a)">🐈</div><div class="g-overlay"><div class="g-label">Feline Medicine</div></div></div>
+      <div class="g-item"><div class="g-bg" style="background:linear-gradient(135deg,#4a3a10,#8a6a20)">🎓</div><div class="g-overlay"><div class="g-label">Orientation Day</div></div></div>
+    </div>
+    <p style="margin-top:16px;font-size:0.78rem;color:rgba(255,255,255,0.25);text-align:center;font-family:'Hind Siliguri',sans-serif">📸 ছবি যোগ করতে CR-এর সাথে যোগাযোগ করো</p>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social-section section" id="social">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">🔗 Connect With Us</div>
+      <h2 class="sec-title">আমাদের সাথে <em style="color:var(--spring);font-style:italic">থাকো</em></h2>
+      <p class="sec-sub">সোশ্যাল মিডিয়ায় যুক্ত হও আমাদের ব্যাচের সাথে</p>
+    </div>
+    <div class="social-grid reveal">
+      <a href="https://m.me/j/AbZhcaa-JAXCCTnL/?send_source=gc%3Acopy_invite_link_c" target="_blank" class="s-card">
+        <span class="s-icon">💬</span>
+        <div class="s-name">Messenger Group</div>
+        <div class="s-tag">Join Now →</div>
+      </a>
+      <a href="#" class="s-card">
+        <span class="s-icon">📘</span>
+        <div class="s-name">Facebook Group</div>
+        <div class="s-tag">আসছে শীঘ্রই</div>
+      </a>
+      <a href="#" class="s-card">
+        <span class="s-icon">✈️</span>
+        <div class="s-name">Telegram Channel</div>
+        <div class="s-tag">আসছে শীঘ্রই</div>
+      </a>
+      <a href="#" class="s-card">
+        <span class="s-icon">📸</span>
+        <div class="s-name">Instagram</div>
+        <div class="s-tag">আসছে শীঘ্রই</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">DVM · 16th Batch</div>
+  <p>Made with <span class="f-heart">♥</span> for <strong style="color:rgba(255,255,255,0.5)">DVM 16th Batch 2025-26</strong></p>
+  <p style="margin-top:6px">Faculty of Veterinary Medicine · Gazipur Agricultural University · Gazipur</p>
+  <p style="margin-top:4px;font-size:0.7rem;color:rgba(255,255,255,0.15)">🐾 Future Veterinarians of Bangladesh 🐾</p>
+</footer>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 1800);
+});
+
+// ── CURSOR ──
+const curRing = document.getElementById('curRing');
+const curDot = document.getElementById('curDot');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+function animCursor(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  curRing.style.cssText=`left:${rx}px;top:${ry}px`;
+  curDot.style.cssText=`left:${mx}px;top:${my}px`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.body.style.cursor='none';
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── PARTICLE CANVAS ──
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles=[];
+function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+class Particle{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*W; this.y=Math.random()*H;
+    this.vx=(Math.random()-0.5)*0.3; this.vy=(Math.random()-0.5)*0.3;
+    this.r=Math.random()*1.5+0.3;
+    this.a=Math.random()*0.5+0.1;
+    this.life=0; this.maxLife=200+Math.random()*300;
+  }
+  update(){
+    this.x+=this.vx; this.y+=this.vy; this.life++;
+    if(this.x<0||this.x>W||this.y<0||this.y>H||this.life>this.maxLife) this.reset();
+  }
+  draw(){
+    const prog=this.life/this.maxLife;
+    const alpha=this.a*(prog<0.1?prog*10:prog>0.9?(1-prog)*10:1);
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(46,204,113,${alpha})`;
+    ctx.fill();
+  }
+}
+for(let i=0;i<120;i++) particles.push(new Particle());
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  // Draw lines between nearby particles
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<100){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(46,204,113,${0.06*(1-d/100)})`;
+        ctx.stroke();
+      }
+    }
+    particles[i].update();
+    particles[i].draw();
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ── TYPING ANIMATION ──
+const texts = [
+  'তোমাদের স্বাগতম ভেটেরিনারি পরিবারে! 🎉',
+  'গরু, কুকুর, বিড়াল — সবার ডাক্তার হবে তোমরা! 🐾',
+  'GAU-এর সেরা ব্যাচ — DVM 16th! 🏆',
+  'Orientation: ২৮ জুন ২০২৬ · তৈরি থাকো! 📅',
+  'Future Veterinarians of Bangladesh 🇧🇩',
+];
+let tIdx=0,cIdx=0,deleting=false;
+const typEl=document.getElementById('typingText');
+function type(){
+  const t=texts[tIdx];
+  if(!deleting){
+    typEl.textContent=t.slice(0,++cIdx);
+    if(cIdx===t.length){deleting=true;setTimeout(type,2000);return}
+  } else {
+    typEl.textContent=t.slice(0,--cIdx);
+    if(cIdx===0){deleting=false;tIdx=(tIdx+1)%texts.length;setTimeout(type,500);return}
+  }
+  setTimeout(type,deleting?40:60);
+}
+setTimeout(type,2500);
+
+// ── MARQUEE ──
+const marqueeItems=[
+  '🐾 GAU DVM 16th BATCH',
+  '🎓 ORIENTATION 28 JUNE 2026',
+  '🐄 VETERINARY MEDICINE',
+  '🐕 GAZIPUR AGRICULTURAL UNIVERSITY',
+  '🐈 FUTURE VETS OF BANGLADESH',
+  '🦜 BATCH 2025-26',
+];
+const track=document.getElementById('marqueeTrack');
+const allItems=[...marqueeItems,...marqueeItems];
+allItems.forEach(t=>{
+  const el=document.createElement('span');
+  el.className='marquee-item';
+  el.innerHTML=`${t} <span class="marquee-sep">·</span>`;
+  track.appendChild(el);
+});
+
+// ── COUNTDOWN ──
+const target=new Date('2026-06-28T10:00:00');
+const prevVals={d:'',h:'',m:'',s:''};
+function updateCD(){
+  const now=new Date();
+  const diff=target-now;
+  if(diff<=0){['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id=>document.getElementById(id).textContent='00');return}
+  const pad=n=>String(Math.floor(n)).padStart(2,'0');
+  const d=pad(diff/86400000);
+  const h=pad((diff%86400000)/3600000);
+  const m=pad((diff%3600000)/60000);
+  const s=pad((diff%60000)/1000);
+  const update=(id,val,prev)=>{
+    if(val!==prev){
+      const el=document.getElementById(id);
+      el.textContent=val;
+      el.classList.remove('flip');
+      void el.offsetWidth;
+      el.classList.add('flip');
+    }
+  };
+  update('cd-days',d,prevVals.d); prevVals.d=d;
+  update('cd-hours',h,prevVals.h); prevVals.h=h;
+  update('cd-mins',m,prevVals.m); prevVals.m=m;
+  update('cd-secs',s,prevVals.s); prevVals.s=s;
+}
+setInterval(updateCD,1000); updateCD();
+
+// ── MEMBERS ──
+const emojis=['🐄','🐕','🐈','🐎','🦜','🐇','🐑','🦆','🐖','🐓','🦁','🐘','🦊','🐺','🦝','🐻','🐼','🦒','🦓','🐬'];
+const names=['মোঃ রাফি','তাহমিনা','সাকিব','নাফিসা','তানভীর','সুমাইয়া','রাহাত','মাহফুজা','আরিফ','শান্তা','ইমরান','তানজিম','মিথিলা','সজীব','নুসরাত','রিফাত','সাদিয়া','ফাহিম','মৌমিতা','জিহান'];
+const grid=document.getElementById('membersGrid');
+names.forEach((name,i)=>{
+  const el=document.createElement('div');
+  el.className='member-card';
+  el.innerHTML=`
+    <div class="m-avatar">${emojis[i%emojis.length]}</div>
+    <div class="m-name">${name}</div>
+    <div class="m-roll">Roll: ${2025000+i+1}</div>
+    ${i===0?'<span class="m-badge badge-cr">CR</span>':''}
+    ${i===1?'<span class="m-badge badge-acr">ACR</span>':''}
+  `;
+  grid.appendChild(el);
+});
+
+// ── SCROLL REVEAL ──
+const reveals=document.querySelectorAll('.reveal,.reveal-left');
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up')}});
+},{threshold:0.08});
+reveals.forEach(el=>ro.observe(el));
+</script>
+</body>
+  </html>
